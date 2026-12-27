@@ -19,7 +19,7 @@ its files are in `coloring-book/`.
    a small reproduction of a proven cause with a made-up input. Write down what should get
    better before you measure it. The files must stay valid Open Factory Spec: the
    comparison refuses an invalid factory.
-   When stages, gates, secrets or what the owner meets change, change `coloring-book/README.md` in
+   When stages, routes, gates, workers, secrets or what the owner meets change, change `coloring-book/README.md` in
    the same commit, as `FACTORY_README.md` says.
 5. **Compare.** Run the current and the changed factory on the same test tasks,
    three times each, with `factory-compare COMMIT`.

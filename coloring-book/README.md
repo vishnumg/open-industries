@@ -25,12 +25,41 @@ Birds of India, A4 landscape, left half colored, right half to color
 
 ## How it works
 
+```mermaid
+flowchart TD
+    start([Your theme]) --> draw
+    draw -->|book| review
+    draw -->|no book possible| handoff
+    review -->|weak pages, at most twice| draw
+    review -->|passed, or still weak| handoff
+    handoff --> done([You merge the book])
+    class start,done you
+    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
+```
+
 1. **`draw`** chooses the scenes, gets the pictures from an image model, builds the PDF and opens
    a pull request.
-2. **`review`** opens every page and checks it against your request. Weak pages go back to `draw`.
+2. **`review`** opens every page and checks it against your request.
 3. **`handoff`** sends you the link, and says what is still wrong, if anything.
 
 **`improve`** runs apart from tasks: a weekly [improvement round](../RUNNING.md#improvement-rounds).
+
+## Who does it
+
+```mermaid
+flowchart TD
+    you([You]) <-->|requests, corrections, replies| foreman["<b>foreman</b><br/>hands out work, replies"]
+    foreman --> draw["<b>draw</b><br/>makes the book"]
+    foreman --> review["<b>review</b><br/>looks at every page"]
+    foreman --> improve["<b>improve</b><br/>betters the factory weekly"]
+    draw -.->|buys pictures| model[(Image model)]
+    judge["<b>judge</b><br/>grades every task"] -.->|grades| improve
+    improve -.->|changes to the factory| review
+    class you you
+    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
+```
+
+Whoever draws a book never judges it.
 
 ## Good to know
 

@@ -15,7 +15,7 @@ OWN = ("vishnumg", "open-industries")
 
 # What FACTORY_README.md asks for.
 ROWS = ["You give", "You get", "It asks you", "It does alone", "It costs"]
-HEADINGS = ["Start", "How it works", "Good to know", "Look closer"]
+HEADINGS = ["Start", "How it works", "Who does it", "Good to know", "Look closer"]
 MOST_WORDS = 400
 MOST_SURPRISES = 5
 
@@ -86,6 +86,44 @@ def problems(factory: Path) -> list[str]:
     return found
 
 
+def arrows(diagram: str) -> set[tuple[str, str]]:
+    """The arrows of a Mermaid flowchart, as pairs of node names."""
+    node = r"([a-z][\w-]*?)"
+    # Labels go first: what a node or an arrow says can hold any character.
+    bare = re.sub(r'\(\[.*?\]\)|\{\{.*?\}\}|\[\(.*?\)\]|\[".*?"\]|\|.*?\|', "", diagram)
+    return set(re.findall(rf"^ *{node} <?(?:-->|-\.->) ?{node}$", bare, flags=re.MULTILINE))
+
+
+def diagram_problems(factory: Path, blueprint: dict, way: str, team: str) -> list[str]:
+    """Where the diagrams show something else than the factory does."""
+    stages = blueprint["stages"]
+    first = blueprint["start"]["to"]
+    routes = {("start", first)}
+    for name, stage in stages.items():
+        to = stage["to"]
+        routes |= {(name, to)} if isinstance(to, str) else {(name, edge["stage"]) for edge in to}
+    reached = {to for _, to in routes}
+    gates = {gate: name for name, stage in stages.items() for gate in stage.get("gates") or {}}
+
+    drawn = arrows(way)
+    nodes = {node for arrow in drawn for node in arrow}
+    # A stage that nothing leads to is started by an automation, not by a request.
+    expected = {"start", "done", *gates} | {name for name in stages if name in reached}
+    found = [f"README: the first diagram lacks {name}" for name in sorted(expected - nodes)]
+    for start, to in sorted(drawn):
+        # A gate belongs to its stage: what leaves the gate leaves the stage.
+        pair = (gates.get(start, start), gates.get(to, to))
+        if to != "done" and pair[0] != pair[1] and pair not in routes:
+            found.append(f"README: the first diagram shows {start} to {to}, which is no route")
+
+    workers = {file.parent.name for file in factory.glob("workers/*/worker.md")}
+    shown = {to for start, to in arrows(team) if start == "foreman"} | {"foreman"}
+    if shown != workers:
+        wrong = ", ".join(sorted(shown ^ workers))
+        found.append(f"README: the second diagram and workers/ differ: {wrong}")
+    return found
+
+
 def readme_problems(factory: Path) -> list[str]:
     """Where this factory's README leaves the standard or no longer fits the factory."""
     file = factory / "README.md"
@@ -98,8 +136,9 @@ def readme_problems(factory: Path) -> list[str]:
 
     if text.splitlines()[:1] != [f"# {factory.name}"]:
         found.append(f"README: the title is not {factory.name}")
-    # Examples may hold lines that look like headings.
+    # Examples and diagrams may hold lines that look like headings.
     prose = re.sub(r"^```.*?^```$", "", text, flags=re.MULTILINE | re.DOTALL)
+    diagrams = re.findall(r"^```mermaid\n(.*?)^```$", text, flags=re.MULTILINE | re.DOTALL)
     parts = re.split(r"^## (.+)\n", prose, flags=re.MULTILINE)
     sections = dict(zip(parts[1::2], parts[2::2]))
     if parts[1::2] not in (HEADINGS, [*HEADINGS, "Credits"]):
@@ -109,6 +148,7 @@ def readme_problems(factory: Path) -> list[str]:
 
     # Credits can be owed, so they do not count. An address is not a word to read.
     counted = re.sub(r"\]\([^)]*\)", "]", text.split("\n## Credits\n")[0])
+    counted = re.sub(r"^```mermaid\n.*?^```$", "", counted, flags=re.MULTILINE | re.DOTALL)
     words = len(re.findall(r"[^\W_][\w'.,$-]*", counted))
     if words > MOST_WORDS:
         found.append(f"README: {words} words, more than {MOST_WORDS}")
@@ -126,6 +166,10 @@ def readme_problems(factory: Path) -> list[str]:
             for gate in stage.get("gates") or {}
             if f"`{gate}`" not in how
         ]
+    if len(diagrams) == 2:
+        found += diagram_problems(factory, about["blueprint"], *diagrams)
+    else:
+        found.append("README: it needs two diagrams, of the way of a request and of the workers")
     found += [
         f"README: Start does not name the secret {secret}"
         for secret in about.get("secrets") or []

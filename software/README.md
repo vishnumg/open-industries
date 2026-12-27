@@ -24,15 +24,55 @@ How is the pitch computed?
 
 ## How it works
 
+```mermaid
+flowchart TD
+    start([Your request]) --> triage
+    triage -->|small change| implement
+    triage -->|new project or design choice| plan
+    triage -->|question| handoff
+    plan --> plan-approval{{You approve the plan}}
+    plan-approval --> implement
+    implement --> review
+    review -->|fault| implement
+    review -->|passed| merge
+    review -->|first version| try-it{{You try it}}
+    review -->|risky| approval{{You decide}}
+    try-it --> merge
+    approval --> merge
+    merge -->|next slice, or it broke| implement
+    merge -->|all done| handoff
+    handoff --> done([Reply to you])
+    class start,plan-approval,try-it,approval,done you
+    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
+```
+
 1. **`triage`** puts the request in precise terms and picks the route. A question is answered here.
 2. **`plan`** is for new projects and design choices. You approve it at `plan-approval`.
 3. **`implement`** builds one slice as a pull request, with tests.
-4. **`review`** runs the change and tries to break it. A fault goes back to `implement`. You may
-   get a version to try at `try-it`, or a risky change to decide at `approval`.
-5. **`merge`** merges it and checks the main branch. Then the next slice starts.
+4. **`review`** runs the change and tries to break it. You may get a
+   version to try at `try-it`, or a risky change to decide at `approval`. Your no sends it back.
+5. **`merge`** merges it and checks the main branch.
 6. **`handoff`** reports to you.
 
 **`improve`** runs apart from tasks: a weekly [improvement round](../RUNNING.md#improvement-rounds).
+
+## Who does it
+
+```mermaid
+flowchart TD
+    you([You]) <-->|requests, questions, replies| foreman["<b>foreman</b><br/>hands out work, replies"]
+    foreman --> triage["<b>triage</b><br/>understands the request"]
+    foreman --> plan["<b>plan</b><br/>designs"]
+    foreman --> implement["<b>implement</b><br/>builds"]
+    foreman --> review["<b>review</b><br/>tests, judges, merges"]
+    foreman --> improve["<b>improve</b><br/>betters the factory weekly"]
+    judges["<b>judges</b><br/>grade every task"] -.->|grades| improve
+    improve -.->|changes to the factory| review
+    class you you
+    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
+```
+
+Whoever builds a change never approves it.
 
 ## Good to know
 

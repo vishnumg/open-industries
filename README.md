@@ -22,7 +22,7 @@ Give it a folder of its own at the top of this repository:
 | `factory.yaml` | Name, repositories, secrets, defaults for every worker, and the blueprint |
 | `workers/<name>/worker.md` | One worker each: settings in the front matter, its prompt in the body |
 | `stages/<name>.md` | Prompts for the blueprint's stages |
-| `README.md` | One screen for the people who use it, from the [template](FACTORY_README.md) |
+| `README.md` | Two minutes for the people who use it, from the [template](FACTORY_README.md) |
 
 It also needs these for its improvement rounds. Copy them from
 [`coloring-book`](coloring-book/), the smallest factory, and put the new factory's name
