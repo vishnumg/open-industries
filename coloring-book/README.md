@@ -1,63 +1,47 @@
 # coloring-book
 
-An [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) 0.1 factory
-that turns a theme into a coloring book, as a PDF to print. It looks at its own pages,
-sends weak ones back, and improves itself.
+Turns a theme into a coloring book, as a PDF to print.
+
+| At a glance | |
+| --- | --- |
+| **You give** | A repository for the books, and a theme. Pages, paper, layout and age are up to you |
+| **You get** | A pull request with `<theme>/book.pdf` and the picture of each page |
+| **It asks you** | Nothing while it works. You merge the book |
+| **It does alone** | Buys pictures, and redraws pages that fail its review, at most twice |
+| **It costs** | $8.25 of Claude usage for five sheets, redrawn twice, plus under a cent for each picture (December 2026) |
+
+## Start
+
+Needs `GITHUB_TOKEN`, and `OPENROUTER_API_KEY` from
+[OpenRouter](https://openrouter.ai/settings/keys) with some credit.
+[Running a factory](../RUNNING.md) shows how to add it and start a task. The repository must
+have at least one file, such as a README.
 
 ```text
-start → draw ⇄ review → handoff → end
-improve → review → handoff
+Sea animals
+Trucks and diggers for a three-year-old, 8 pages, thick lines
+Birds of India, A4 landscape, left half colored, right half to color
 ```
 
-| Stage | Worker | Purpose |
-| --- | --- | --- |
-| `draw` | `draw` | Gets the pictures from an image model, builds the PDF and opens a pull request |
-| `review` | `review` | Checks every part of the request, looks at every page, and sends the book back at most twice |
-| `handoff` | `foreman` | Replies with the link and what is still missing, if anything |
-| `improve` | `improve` | Once a week, tries one change to this factory and measures it |
+## How it works
 
-The request decides what the book is. Where it says nothing, a book has 5 pages in A4
-portrait, with black outlines on white. The pull request holds `<theme>/book.pdf`, the
-picture of each page and `book.json`, which says how they become pages. A person merges it.
+1. **`draw`** chooses the scenes, gets the pictures from an image model, builds the PDF and opens
+   a pull request.
+2. **`review`** opens every page and checks it against your request. Weak pages go back to `draw`.
+3. **`handoff`** sends you the link, and says what is still wrong, if anything.
 
-The pictures come from
-[Recraft V4.1 Flash V2](https://openrouter.ai/recraft/recraft-v4.1-flash-v2) through
-OpenRouter, at $0.007 each in December 2026. They are about 1,000 pixels wide, so a
-[script](workers/draw/skills/make-pages/) traces their outlines to print sharp. It also sets
-the exact page size, and colors one half of a page when that is asked for.
+**`improve`** runs apart from tasks: a weekly [improvement round](../RUNNING.md#improvement-rounds).
 
-After every task, the [task outcome](scorers/task-outcome/scorer.md) scorer grades whether
-each part of the request was met. It reads the transcripts and cannot see the pages, which
-the review does. Its grade changes nothing about the book. Improvement rounds learn from it.
+## Good to know
 
-## Usage with SuperQode Web
+- **Your request wins.** What it leaves open becomes 5 pages in A4 portrait, black outlines on white.
+- **A book can arrive with faults.** After two redraws you get it as it is, with the list.
+- **Look for drawing mistakes** before you print, such as a sixth finger. The review catches most.
+- **You merge its improvements.** It never merges them itself.
 
-1. Create a GitHub repository for the books, with at least a README in it.
-2. Open **Factory Studio > All Studio Tools > Open Factory Spec** and add
-   `vishnumg/open-industries/coloring-book` from GitHub.
-3. Give it a `GITHUB_TOKEN` that can write contents and pull requests in that
-   repository, an `OPENROUTER_API_KEY` from [OpenRouter](https://openrouter.ai/settings/keys)
-   with some credit, and a token from `claude setup-token` or an Anthropic API key.
-4. Name the repository, write a theme such as "sea animals", and start the task.
+## Look closer
 
-## Improvement rounds
-
-A round looks for what went wrong, or what you corrected, in the tasks of the last 30 days,
-and works out why the factory made it that way. It acts on a proven cause, also from a single
-book, on your corrections, and on a likely cause seen in two books. It makes the one change
-that best keeps the problem away, a repair or a check before more instructions, runs the old and the new factory on the same test
-tasks, three times each, and opens a pull request here. The review worker applies the
-rule in [its instructions](workers/review/worker.md) and closes a change that did not win.
-You merge one that did. A repair of a proven cause that makes nothing worse, but that no test
-task shows a gain for, stays open too: the review says so, and you decide.
-
-What you write to the foreman counts as a correction, so say there what you did not like.
-
-A round costs real money or usage, and starts only when you start it or switch on its
-schedule. It needs, in SuperQode Web:
-
-- The factory added from GitHub.
-- Two folders with test tasks, one visible and one hidden from the factory, and a
-  spending limit. **Save as a test task...** under a finished task adds one.
-- A `GITHUB_TOKEN` that can also write contents and pull requests here, and that cannot
-  reach the test tasks.
+- [What fails a page](workers/review/worker.md)
+- [How pictures become sharp pages](workers/draw/skills/make-pages/SKILL.md)
+- [Every route](factory.yaml)
+- [How finished work is graded](scorers/task-outcome/scorer.md)

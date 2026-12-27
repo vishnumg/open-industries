@@ -4,16 +4,14 @@ Factories that turn a request into finished work. Each one is a folder with its
 own workers, stages and rules, written in the
 [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec).
 
-| Factory | What it makes |
-| --- | --- |
-| [`software`](software/) | Software projects of any kind, from requests to merged pull requests. It also improves itself |
-| [`coloring-book`](coloring-book/) | A coloring book from a theme, as a PDF to print. It also improves itself |
+| Factory | Turns | Into |
+| --- | --- | --- |
+| [`software`](software/) | A request for a new or existing project | Merged pull requests |
+| [`coloring-book`](coloring-book/) | A theme | A coloring book, as a PDF to print |
 
-Every factory improves itself: once a week it can look at how its own work went, change
-one thing, and keep the change if test tasks show that it is better. A proven repair that
-they do not show is proposed to the owner.
-
-Each factory's README says how it works and how to run it.
+Each README says what the factory needs from you, what it does without you, and what it costs.
+[Running a factory](RUNNING.md) has the setup and the weekly improvement rounds, which are the
+same for all.
 
 ## Adding a factory
 
@@ -24,7 +22,7 @@ Give it a folder of its own at the top of this repository:
 | `factory.yaml` | Name, repositories, secrets, defaults for every worker, and the blueprint |
 | `workers/<name>/worker.md` | One worker each: settings in the front matter, its prompt in the body |
 | `stages/<name>.md` | Prompts for the blueprint's stages |
-| `README.md` | What it makes, how work moves through it, and how to run it |
+| `README.md` | One screen for the people who use it, from the [template](FACTORY_README.md) |
 
 It also needs these for its improvement rounds. Copy them from
 [`coloring-book`](coloring-book/), the smallest factory, and put the new factory's name
