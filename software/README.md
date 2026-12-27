@@ -12,7 +12,7 @@ Turns a request into merged pull requests, in any GitHub project or a new one.
 
 ## Start
 
-Needs `GITHUB_TOKEN`. [Running a factory](../RUNNING.md) shows how to add it and start a task.
+Needs `GITHUB_TOKEN`. [Running a factory](../RUNNING.md) shows how to add it and start a task, also from Slack.
 For a new project, create its repository on GitHub first.
 
 ```text

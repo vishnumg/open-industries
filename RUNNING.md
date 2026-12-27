@@ -22,6 +22,16 @@ Every factory needs these. Its README names any others.
 | `GITHUB_TOKEN` | May write contents and pull requests in the repositories it works on |
 | `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | From `claude setup-token`, or an API key |
 
+## From Slack
+
+`software` also starts when someone mentions the Slack app, with ofr or Estate Manager. Name the
+repository, as in `@factory-bot add a mute button to OWNER/NAME`. It asks and answers in that
+thread.
+
+[Create the Slack app](https://github.com/vishnumg/open-factory-runtime/blob/main/docs/slack.md#creating-the-slack-app)
+once, and invite it to a channel. **Anyone in that channel can start paid tasks and approve
+changes**, so choose one whose members you trust.
+
 ## While it works
 
 - **Questions** wait for you in the app, or answer with `ofr answer TASK "approved"` or

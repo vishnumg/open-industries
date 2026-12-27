@@ -18,6 +18,11 @@ repositories:
 # Names only; ofrd supplies the values from its environment, then Infisical.
 secrets: [GITHUB_TOKEN]
 
+# Slack: mentioning the app starts a task (automations/slack-mention), and the task
+# talks in that thread. The app and its secrets belong to ofrd, not to this factory.
+integrations:
+  - type: slack
+
 # No networkPolicy: runs keep the runner's normal network and can reach any
 # host, so workers can browse documentation and projects can fetch models,
 # CDNs and packages from wherever they live. Add a networkPolicy here (spec
