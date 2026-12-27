@@ -8,12 +8,10 @@ own workers, stages and rules, written in the
 | --- | --- |
 | [`software`](software/) | Software projects of any kind, from requests to merged pull requests. It also improves itself |
 | [`coloring-book`](coloring-book/) | A coloring book from a theme, as a PDF to print. It also improves itself |
-| [`ofr-dev`](ofr-dev/) | Changes to [Open Factory Runtime](https://github.com/vishnumg/open-factory-runtime) (`ofr`), from requests to reviewed pull requests |
 
 Every factory improves itself: once a week it can look at how its own work went, change
 one thing, and keep the change if test tasks show that it is better. A proven repair that
-they do not show is proposed to the owner. `ofr-dev` came
-before this rule and does not follow it yet.
+they do not show is proposed to the owner.
 
 Each factory's README says how it works and how to run it.
 

@@ -10,8 +10,6 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-# Came before the rule that every factory improves itself.
-EXCEPTIONS = {"ofr-dev"}
 OWN = ("vishnumg", "open-industries")
 
 
@@ -88,7 +86,7 @@ def main() -> int:
         command = [sys.executable, "-m", "superqode.ofs", "validate", str(factory)]
         done = subprocess.run(command, capture_output=True, text=True, check=False)
         found = [(done.stdout + done.stderr).strip()] if done.returncode else []
-        if not found and factory.name not in EXCEPTIONS:
+        if not found:
             found = problems(factory)
         print(f"{factory.name}: {'; '.join(found) or 'OK'}")
         failed = failed or bool(found)
