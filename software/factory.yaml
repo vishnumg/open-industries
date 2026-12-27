@@ -19,9 +19,12 @@ repositories:
 secrets: [GITHUB_TOKEN]
 
 # Slack: mentioning the app starts a task (automations/slack-mention), and the task
-# talks in that thread. The app and its secrets belong to ofrd, not to this factory.
+# talks in that thread. Linear: the label `factory` on an issue starts a task
+# (automations/linear-issue), and the task talks in the issue's comments. The apps and
+# their secrets belong to ofrd, not to this factory.
 integrations:
   - type: slack
+  - type: linear
 
 # No networkPolicy: runs keep the runner's normal network and can reach any
 # host, so workers can browse documentation and projects can fetch models,
