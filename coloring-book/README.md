@@ -46,20 +46,14 @@ flowchart TD
 
 ## Who does it
 
-```mermaid
-flowchart TD
-    you([You]) <-->|requests, corrections, replies| foreman["<b>foreman</b><br/>hands out work, replies"]
-    foreman --> draw["<b>draw</b><br/>makes the book"]
-    foreman --> review["<b>review</b><br/>looks at every page"]
-    foreman --> improve["<b>improve</b><br/>betters the factory weekly"]
-    draw -.->|buys pictures| model[(Image model)]
-    judge["<b>judge</b><br/>grades every task"] -.->|grades| improve
-    improve -.->|changes to the factory| review
-    class you you
-    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
-```
+| Worker | Job | Checked by |
+| --- | --- | --- |
+| `foreman` | Hands out the work and replies to you | A judge |
+| `draw` | Makes the book | `review`, then you |
+| `review` | Looks at every page | A judge |
+| `improve` | Changes the factory | `review`, then you |
 
-Whoever draws a book never judges it.
+The judge grades each finished task and stops nothing. `improve` learns from its grades.
 
 ## Good to know
 

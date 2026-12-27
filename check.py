@@ -94,8 +94,8 @@ def arrows(diagram: str) -> set[tuple[str, str]]:
     return set(re.findall(rf"^ *{node} <?(?:-->|-\.->) ?{node}$", bare, flags=re.MULTILINE))
 
 
-def diagram_problems(factory: Path, blueprint: dict, way: str, team: str) -> list[str]:
-    """Where the diagrams show something else than the factory does."""
+def diagram_problems(blueprint: dict, diagram: str) -> list[str]:
+    """Where the diagram shows another way than a request goes."""
     stages = blueprint["stages"]
     first = blueprint["start"]["to"]
     routes = {("start", first)}
@@ -105,22 +105,16 @@ def diagram_problems(factory: Path, blueprint: dict, way: str, team: str) -> lis
     reached = {to for _, to in routes}
     gates = {gate: name for name, stage in stages.items() for gate in stage.get("gates") or {}}
 
-    drawn = arrows(way)
+    drawn = arrows(diagram)
     nodes = {node for arrow in drawn for node in arrow}
     # A stage that nothing leads to is started by an automation, not by a request.
     expected = {"start", "done", *gates} | {name for name in stages if name in reached}
-    found = [f"README: the first diagram lacks {name}" for name in sorted(expected - nodes)]
+    found = [f"README: the diagram lacks {name}" for name in sorted(expected - nodes)]
     for start, to in sorted(drawn):
         # A gate belongs to its stage: what leaves the gate leaves the stage.
         pair = (gates.get(start, start), gates.get(to, to))
         if to != "done" and pair[0] != pair[1] and pair not in routes:
-            found.append(f"README: the first diagram shows {start} to {to}, which is no route")
-
-    workers = {file.parent.name for file in factory.glob("workers/*/worker.md")}
-    shown = {to for start, to in arrows(team) if start == "foreman"} | {"foreman"}
-    if shown != workers:
-        wrong = ", ".join(sorted(shown ^ workers))
-        found.append(f"README: the second diagram and workers/ differ: {wrong}")
+            found.append(f"README: the diagram shows {start} to {to}, which is no route")
     return found
 
 
@@ -166,10 +160,15 @@ def readme_problems(factory: Path) -> list[str]:
             for gate in stage.get("gates") or {}
             if f"`{gate}`" not in how
         ]
-    if len(diagrams) == 2:
-        found += diagram_problems(factory, about["blueprint"], *diagrams)
+    if len(diagrams) == 1:
+        found += diagram_problems(about["blueprint"], *diagrams)
     else:
-        found.append("README: it needs two diagrams, of the way of a request and of the workers")
+        found.append("README: it needs one diagram, of the way of a request")
+    workers = {file.parent.name for file in factory.glob("workers/*/worker.md")}
+    listed = set(re.findall(r"^\| `(.+?)` \|", sections["Who does it"], flags=re.MULTILINE))
+    if listed != workers:
+        wrong = ", ".join(sorted(listed ^ workers))
+        found.append(f"README: Who does it and workers/ differ: {wrong}")
     found += [
         f"README: Start does not name the secret {secret}"
         for secret in about.get("secrets") or []

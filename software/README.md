@@ -17,7 +17,7 @@ For a new project, create its repository on GitHub first.
 
 ```text
 Add a mute button
-Exports over 10 MB fail. Find out why and fix it
+Exports over 10 MB fail
 Build a web app that shows tonight's sky where I am
 How is the pitch computed?
 ```
@@ -46,11 +46,11 @@ flowchart TD
     classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
 ```
 
-1. **`triage`** puts the request in precise terms and picks the route. A question is answered here.
-2. **`plan`** is for new projects and design choices. You approve it at `plan-approval`.
+1. **`triage`** puts the request in precise terms and picks the route.
+2. **`plan`** settles the design and waits for you at `plan-approval`.
 3. **`implement`** builds one slice as a pull request, with tests.
-4. **`review`** runs the change and tries to break it. You may get a
-   version to try at `try-it`, or a risky change to decide at `approval`. Your no sends it back.
+4. **`review`** tries to break the change. You may have to try it at `try-it`, or decide at
+   `approval`. Your no sends it back.
 5. **`merge`** merges it and checks the main branch.
 6. **`handoff`** reports to you.
 
@@ -58,31 +58,26 @@ flowchart TD
 
 ## Who does it
 
-```mermaid
-flowchart TD
-    you([You]) <-->|requests, questions, replies| foreman["<b>foreman</b><br/>hands out work, replies"]
-    foreman --> triage["<b>triage</b><br/>understands the request"]
-    foreman --> plan["<b>plan</b><br/>designs"]
-    foreman --> implement["<b>implement</b><br/>builds"]
-    foreman --> review["<b>review</b><br/>tests, judges, merges"]
-    foreman --> improve["<b>improve</b><br/>betters the factory weekly"]
-    judges["<b>judges</b><br/>grade every task"] -.->|grades| improve
-    improve -.->|changes to the factory| review
-    class you you
-    classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
-```
+| Worker | Job | Checked by |
+| --- | --- | --- |
+| `foreman` | Hands out the work and replies to you | Judges |
+| `triage` | Understands the request | Judges |
+| `plan` | Designs | You |
+| `implement` | Builds | `review` |
+| `review` | Tests, decides and merges | Judges |
+| `improve` | Changes the factory | `review`, and you for protected parts |
 
-Whoever builds a change never approves it.
+Judges only grade, for `improve` to learn from. They stop nothing.
 
 ## Good to know
 
 - **Its limits are its own rules.** Only branch protection on GitHub can stop a merge for certain,
   and only you can set it.
 - **Approving at `approval` also merges.**
-- **Your project's rules win.** Put them in its `CLAUDE.md`, which every worker reads.
+- **Your project's rules win.** Put them in its `CLAUDE.md`.
 - **Workers have open internet access** and your `GITHUB_TOKEN`.
-- **It merges its own improvements** when they win on the test tasks, except changes to how it
-  is tested, reviewed or secured.
+- **It merges its own improvements** when test tasks show a gain, except to how it is
+  tested, reviewed or secured.
 
 ## Look closer
 
