@@ -1,3 +1,0 @@
-authMode: url-token
-secretName: CI_ALERTS_WEBHOOK_TOKEN
-enabled: true
