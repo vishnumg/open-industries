@@ -32,6 +32,20 @@ thread.
 once, and invite it to a channel. **Anyone in that channel can start paid tasks and approve
 changes**, so choose one whose members you trust.
 
+## From Linear
+
+`software` also starts when someone adds the label `factory` to a Linear issue, with ofr or
+Estate Manager. It asks and answers in the issue's comments, links its pull requests, and moves
+the issue to Done once they are merged.
+
+1. Connect Linear once: in Estate Manager under **Settings > Connections**, or
+   [by hand](https://github.com/vishnumg/open-factory-runtime/blob/main/docs/linear.md#setting-up-linear).
+2. Create the label `factory`.
+3. In each Linear project, add a link to its GitHub repository. For an issue without a project,
+   put the link in the issue.
+
+**Anyone in the workspace can start paid tasks and approve changes** by a label or a comment.
+
 ## While it works
 
 - **Questions** wait for you in the app, or answer with `ofr answer TASK "approved"` or
