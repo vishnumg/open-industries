@@ -31,6 +31,9 @@ item is one of:
 - **Remaining**: not built yet.
 - **Dropped**: the requester said to leave it out.
 
+When the plan's tasks went on the project's task list, this task's own list is done: each of
+those tasks keeps its own. For a task from that list, keep only what its text asks for.
+
 Update it from each stage's outputs. An item is done because review and merge
 reported it, never because `implement` said so. Never drop an item yourself.
 
@@ -52,7 +55,9 @@ like any other change:
 - a correction to what was built, or a fault they report in it: `implement`, with
   their words and the pull request it concerns;
 - a change to what was planned: `plan`;
-- a new request: `triage`.
+- a new request: suggest it with `suggest_task` if you have that tool, in their words, and
+  tell them that it is on the project's task list and starts once they say so there. When they
+  want it done in this task, or you have no such tool: `triage`.
 
 If one message holds several of these, answer the questions first, then send the
 rest to the earliest stage any part needs.

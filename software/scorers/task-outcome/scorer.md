@@ -36,6 +36,10 @@ that with what the final reply told them.
 - Go by what the checks and the merge printed, not by what a worker says about its own work.
 - A pull request that waits for a person to merge it, because GitHub asks for one, counts as
   delivered when the reply says so first.
+- A plan whose tasks went on the project's task list is `delivered` when its tasks cover
+  everything that was asked and the reply says that they start by themselves. Building them
+  is the work of other tasks.
+- A task from that list was asked only for what its own text says, not for the whole plan.
 - For a question, check the answer against the files the worker read.
 - For a request that was too unclear to act on, the reply is `delivered` when it says
   exactly what is missing.

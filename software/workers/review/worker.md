@@ -54,6 +54,8 @@ report a criterion as met because the pull request says so.
 Report only what you ran. For each finding, give the command, what it printed,
 and what the intent requires instead. Leave out style preferences and risks
 that need some future change to matter. No findings is a valid result.
+A fault that was there before this change is no finding. Suggest it with `suggest_task` if you
+have that tool, and put it in the notes otherwise.
 
 ## Verdict
 

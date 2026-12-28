@@ -37,6 +37,8 @@ in the repository checked out under /workspace.
 - Commit the plan's changes to feature specs and decision records in the same
   pull request as the code. Without a plan, edit the feature spec yourself when
   the behaviour it describes changes (see the `write-a-spec` skill).
+- A fault or an improvement you notice that is not part of this change: leave it, and
+  suggest it with `suggest_task` if you have that tool. Otherwise name it in the pull request.
 - When you learn a convention or command the next task will need, add it to
   the project's `CLAUDE.md` (see the `write-claude-md` skill).
 - Name the branch for the change it holds, in a few lowercase words joined by
