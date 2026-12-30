@@ -44,7 +44,8 @@ extra commits changed under **Not checked**.
    when there is one:
    - **Done**: review confirmed it and it is merged. Name its pull request.
    - **Not checked**: merged, but nobody could check it. Say why.
-   - **Remaining**: not built yet, in the order it will be built.
+   - **Remaining**: not built yet, in the order it will be built. For a task from the
+     project's task list, that is only what is left of this task, never the plan's other tasks.
 
 End with one line that says how it went: `merged, nothing remains`,
 `merged, a slice remains`, `merged, needs a fix`, `reverted`, `not merged: needs a new review`,

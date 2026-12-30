@@ -32,6 +32,7 @@ flowchart TD
     triage -->|question| handoff
     plan --> plan-approval{{You approve the plan}}
     plan-approval --> implement
+    plan-approval -->|several tasks| handoff
     implement --> review
     review -->|fault| implement
     review -->|passed| merge
@@ -47,7 +48,8 @@ flowchart TD
 ```
 
 1. **`triage`** puts the request in precise terms and picks the route.
-2. **`plan`** settles the design and waits for you at `plan-approval`.
+2. **`plan`** waits for you at `plan-approval`. The tasks of a larger plan go on the project's
+   [task list](../RUNNING.md#task-lists), and start one after another.
 3. **`implement`** builds one slice as a pull request, with tests.
 4. **`review`** tries to break the change. You may have to try it at `try-it`, or decide at
    `approval`. Your no sends it back.
@@ -67,17 +69,17 @@ flowchart TD
 | `review` | Tests, decides and merges | Judges |
 | `improve` | Changes the factory | `review`, and you for protected parts |
 
-Judges only grade, for `improve` to learn from. They stop nothing.
+Judges only grade, for `improve` to learn from.
 
 ## Good to know
 
-- **Its limits are its own rules.** Only branch protection on GitHub can stop a merge for certain,
-  and only you can set it.
+- **Its limits are its own rules.** Only branch protection, which you set on GitHub, stops a
+  merge for certain.
 - **Approving at `approval` also merges.**
 - **Your project's rules win.** Put them in its `CLAUDE.md`.
-- **Workers have open internet access** and your `GITHUB_TOKEN`.
-- **It merges its own improvements** when test tasks show a gain, except to how it is
-  tested, reviewed or secured.
+- **Workers have internet access** and your `GITHUB_TOKEN`.
+- **It merges its own improvements** when tests show a gain, except to its tests, review
+  and security.
 
 ## Look closer
 

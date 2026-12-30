@@ -3,7 +3,8 @@ limited to the acceptance criteria this slice covers.
 
 1. Find out where the work stands. A pull request that is still open and came
    back from review or merge: stay on its branch. Anything else: fetch the
-   default branch and start a new branch from it. After a merge, take the first
+   default branch and start a new branch from it. For a task from the project's task
+   list, build only that task: the plan's other tasks have their own. Otherwise, after a merge, take the first
    item the merge stage lists as remaining. When triage found the default branch
    broken, its repair comes first, alone.
 2. Read the relevant code before editing it.

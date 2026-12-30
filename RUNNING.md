@@ -46,6 +46,18 @@ the issue to Done once they are merged.
 
 **Anyone in the workspace can start paid tasks and approve changes** by a label or a comment.
 
+## Task lists
+
+With ofr and Estate Manager, a project has a task list: what is to do, in order. When you
+approve a larger plan of `software`, its tasks go on that list. The next one starts by itself
+once the project is free and what it waits for is merged. A task with a question for you holds
+up only what waits for it. Tasks that workers find on the way are suggestions, which start only
+when you say so.
+
+In Estate Manager, open the project's **Task list**. In the terminal, `ofr list show OWNER/NAME`
+shows it, and [ofr's page on task lists](https://github.com/vishnumg/open-factory-runtime/blob/main/docs/task-lists.md)
+has the rest. In SuperQode Web, one task builds the whole plan.
+
 ## While it works
 
 - **Questions** wait for you in the app, or answer with `ofr answer TASK "approved"` or

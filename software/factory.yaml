@@ -45,6 +45,9 @@ workerDefaults:
 # blueprint means the same in every runtime.
 blueprint:
   worker: foreman
+  # An extension field: with a runtime that keeps a list of tasks for each project, the
+  # tasks of an approved plan go on it and start here, one at a time.
+  x-task-list: {stage: implement}
   start:
     to: triage
   stages:
@@ -74,7 +77,8 @@ blueprint:
         project, the acceptance criteria with the full-size case, how the
         change will be verified, the
         files to change or add, the drafted changes to feature specs and
-        decision records, and the slices in order. Its last line says whether
+        decision records, and the slices in order, also proposed as tasks for
+        the project's task list when there is one. Its last line says whether
         the owner's approval is needed, and why.
       prompt:
         file: stages/plan.md
@@ -82,13 +86,17 @@ blueprint:
         plan-approval:
           when: >-
             The plan starts a new project, needs a product choice only the
-            owner can make, or replaces an earlier decision record.
+            owner can make, replaces an earlier decision record, or has its slices
+            proposed as tasks for the project's task list.
           prompt: Check that the translated request says what you meant, then read the plan. Approve it, or say what to change.
           outputs: "'approved' to start implementing, or 'changes' with what to change."
           x-answers: [approved, changes]
+          x-approves-tasks: approved
       to:
         - stage: plan
           when: The plan-approval gate asked for changes to this plan.
+        - stage: handoff
+          when: The plan-approval gate approved the plan, and its tasks are on the project's task list now.
         - stage: implement
           when: The plan-approval gate approved the plan, or did not open.
     implement:
@@ -96,7 +104,9 @@ blueprint:
       inputs: >-
         The triage findings, the plan if there is one, the acceptance criteria
         this slice covers, and what review or merge found when the change comes
-        back. After a merge, the slices that remain.
+        back. After a merge, the slices that remain. A task from the project's
+        task list starts here: its text names what to build, and the approved plan
+        comes with it.
       outputs: >-
         The pull request's URL and head commit, the acceptance criteria it
         covers, the checks that were run and their results, and the result of
@@ -184,7 +194,9 @@ blueprint:
         link to its branch settings, https://github.com/OWNER/NAME/settings/branches,
         and say that a rule there which requires the project's checks to pass is
         the only real lock on its main branch, and that only they can set it.
-        For a question, the reply is the answer. End with
+        For a question, the reply is the answer. When the plan's tasks went on the
+        project's task list, say that they start by themselves, one at a time, name
+        the first, and say that each asks on its own when it needs the owner. End with
         the criteria list under three headings, leaving out any that would be
         empty: Done, Not checked (with the reason for each) and Remaining. If a
         pull request waits for a person to merge it, say so first, and what

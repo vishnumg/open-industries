@@ -52,6 +52,16 @@ The plan says:
    away, name them here and say why: without that, the change comes back.
 10. Whether the owner must approve, and why.
 
+## Slices as tasks
+
+With a `propose_tasks` tool, the slices of a larger plan become tasks on the project's task
+list once the owner approves. Each is then built in a task of its own, reviewed and merged
+before the next one starts, by a worker that sees the whole plan and the text of its own
+task. So write each text to stand alone: the result, the acceptance criteria it covers, and
+how to check it. Let a task wait for another only when it needs what that one merged:
+a task that waits for nothing can go on while another has a question for the owner. Look at
+`read_task_list` first, and do not propose what is there already.
+
 ## When the owner must approve
 
 Only for one of these:
@@ -59,7 +69,8 @@ Only for one of these:
 - it starts a new project;
 - it needs a product choice that only the owner can make: two readings of the
   request lead to different products, and nothing in the project settles it;
-- it replaces an earlier decision record.
+- it replaces an earlier decision record;
+- you proposed its slices as tasks. The owner's approval is what puts them on the list.
 
 Settle everything else yourself. Answer a question by running something when you
 can (a quick prototype, a probe of the code or a library), and report what you
